@@ -314,7 +314,7 @@ function sheetNoteColor(x: number, length: number): string {
     return black
   }
   const ratio = Math.max((x + length) / length, 0.15) // idk why but lower causes orange
-  return pickHex('#8147EB', black, ratio)
+  return pickHex('#0B8389', black, ratio)
 }
 
 function renderMidiPressedKeys(state: State, inRange: (SongNote | SongMeasure)[]): void {

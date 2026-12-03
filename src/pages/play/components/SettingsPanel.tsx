@@ -497,13 +497,13 @@ export default function SettingsPanel(props: SidebarProps) {
                   >
                     <div className="mb-3 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="flex size-5 items-center justify-center rounded-full bg-[#8b5cf6]/15 text-[10px] font-bold text-[#8b5cf6]">
+                        <span className="flex size-5 items-center justify-center rounded-full bg-[#14acae]/15 text-[10px] font-bold text-[#14acae]">
                           {index + 1}
                         </span>
                         <span className="text-sm font-medium text-white">Track {index + 1}</span>
                         <button
                           type="button"
-                          className="ml-1 flex items-center justify-center text-gray-500 hover:text-[#8b5cf6]"
+                          className="ml-1 flex items-center justify-center text-gray-500 hover:text-[#14acae]"
                           title="Sample Sound"
                           onClick={() => handlePlayTrackChange(entry.id)}
                         >

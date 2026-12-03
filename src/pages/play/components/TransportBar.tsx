@@ -54,7 +54,7 @@ export default function TransportBar({
           <SkipBack className="h-5 w-5" />
         </Button>
         <Button
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-white shadow-[0_0_12px_rgba(139,92,246,0.35)] transition hover:bg-violet-500 active:scale-95"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-white shadow-[0_0_12px_rgba(20,172,174,0.35)] transition hover:bg-violet-500 active:scale-95"
           onPress={onTogglePlaying}
           onMouseDown={(event) => event.preventDefault()}
         >

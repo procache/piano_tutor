@@ -253,7 +253,7 @@ export default function TimelineStrip({
         )}
         <div
           ref={playheadRef}
-          className="absolute top-0 bottom-0 left-0 w-[2px] bg-white shadow-[0_0_10px_rgba(139,92,246,0.6)]"
+          className="absolute top-0 bottom-0 left-0 w-[2px] bg-white shadow-[0_0_10px_rgba(20,172,174,0.6)]"
         >
           <div className="absolute -top-1 left-1/2 h-3 w-4 -translate-x-1/2 bg-white [clip-path:polygon(0_0,100%_0,50%_100%)]" />
         </div>

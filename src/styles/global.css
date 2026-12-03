@@ -20,13 +20,26 @@
   --text-responsive-xxl: clamp(1.7rem, 1rem + 3vw, 3rem);
   --text-responsive-xl: clamp(1rem, 1rem + 1vw, 1.2rem);
 
-  --color-purple-lightest: #f7f4fe;
-  --color-purple-light: #eee5ff;
-  --color-purple-hover: #b99af4;
-  --color-purple-primary: #8147eb;
-  --color-purple-dark: #611ae5;
-  --color-purple-darker: #5326a6;
-  --color-purple-darkest: #280a6c;
+  /* Aqua (módní trend 2026), jména tokenů zůstávají z původního fialového designu */
+  --color-purple-lightest: #ecfdfc;
+  --color-purple-light: #cff8f6;
+  --color-purple-hover: #2fc9c9;
+  --color-purple-primary: #0b8389;
+  --color-purple-dark: #0f6f74;
+  --color-purple-darker: #12595e;
+  --color-purple-darkest: #052e33;
+
+  --color-violet-50: #ecfdfc;
+  --color-violet-100: #cff8f6;
+  --color-violet-200: #a3f0ee;
+  --color-violet-300: #67e1df;
+  --color-violet-400: #2fc9c9;
+  --color-violet-500: #14acae;
+  --color-violet-600: #0b8389;
+  --color-violet-700: #0f6f74;
+  --color-violet-800: #12595e;
+  --color-violet-900: #134a4f;
+  --color-violet-950: #052e33;
 
   --color-orange-light: #dc7e52;
   --color-orange-primary: #eb7847;
@@ -105,7 +118,7 @@
 }
 
 .glint-card:hover {
-  border-color: rgba(129, 71, 235, 0.35);
+  border-color: rgba(11, 131, 137, 0.35);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }

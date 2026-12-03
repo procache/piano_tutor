@@ -1,9 +1,9 @@
 export const palette = {
   purple: {
-    light: '#EEE5FF',
-    hover: '#b99af4',
-    primary: '#8147EB',
-    dark: '#611AE5',
+    light: '#CFF8F6',
+    hover: '#2fc9c9',
+    primary: '#0B8389',
+    dark: '#0F6F74',
   },
   orange: {
     light: '#DC7E52',
