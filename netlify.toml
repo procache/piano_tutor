@@ -1,0 +1,9 @@
+[build]
+  command = "bun run build"
+  publish = "build/client"
+
+# SPA: všechny cesty obslouží index.html, routování řeší appka
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
