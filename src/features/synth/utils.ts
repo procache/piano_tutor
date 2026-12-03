@@ -6,9 +6,12 @@ import { getOctave } from '../theory'
 async function parseMidiJsSoundfont(text: string): Promise<{ [key: string]: AudioBuffer }> {
   var begin = text.indexOf('MIDI.Soundfont.')
   if (begin < 0) throw Error('Invalid MIDI.js Soundfont format:')
-  begin = text.indexOf('=', begin) + 2
-  var end = text.lastIndexOf(',')
-  let json: { [key: string]: string } = JSON.parse(text.slice(begin, end) + '}')
+  begin = text.indexOf('{', begin)
+  var end = text.lastIndexOf('}')
+  if (begin < 0 || end < begin) throw Error('Invalid MIDI.js Soundfont format:')
+  // Starší soubory mají za posledním záznamem čárku, novější (soundfonts v1.2.0) ne.
+  const body = text.slice(begin, end + 1).replace(/,\s*}$/, '}')
+  let json: { [key: string]: string } = JSON.parse(body)
 
   const audioBufferPromises = Object.entries(json).map(async ([key, dataUri]) => {
     const base64 = dataUri.slice(dataUri.indexOf(',') + 1)
