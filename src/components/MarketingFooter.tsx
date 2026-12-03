@@ -15,11 +15,11 @@ export function MarketingFooter() {
       aria-labelledby="footer-heading"
     >
       <h2 id="footer-heading" className="sr-only">
-        Footer
+        Patička
       </h2>
       <MaxWidthWrapper className="mx-auto w-full py-4">
         <div className="text-muted-foreground text-center text-xs sm:text-left">
-          © 2025 Sightread Studio, LLC. All rights reserved.
+          © 2025 Sightread Studio, LLC. Upravená verze pro domácí učení.
         </div>
       </MaxWidthWrapper>
     </footer>

@@ -4,7 +4,7 @@ import { Providers } from './providers'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="cs">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,7 +20,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta property="og:image" content="/images/mode_falling_notes_screenshot.png" />
         <meta
           property="og:image:alt"
-          content="Sightread demo displaying falling notes visualization"
+          content="Sightread – ukázka padajících not"
         />
 
         {/* Twitter */}
@@ -31,7 +31,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <meta
           name="twitter:image:alt"
-          content="Sightread demo displaying falling notes visualization"
+          content="Sightread – ukázka padajících not"
         />
 
         {/* Favicons */}

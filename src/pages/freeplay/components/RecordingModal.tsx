@@ -124,7 +124,7 @@ export default function SongPreviewModal({
         </div>
         <div className="flex w-[420px] flex-col border-l border-gray-200 bg-white">
           <div className="px-6 pt-6 pb-3">
-            <span className="text-xl font-semibold text-gray-900">Preview your recording</span>
+            <span className="text-xl font-semibold text-gray-900">Poslechni si nahrávku</span>
           </div>
           <div className="px-6 pb-6">
             <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
@@ -133,7 +133,7 @@ export default function SongPreviewModal({
                 <Button
                   className="col-start-1 row-start-2 flex h-8 w-8 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-200/60 hover:text-violet-600"
                   onPress={() => player.toggle()}
-                  aria-label={playerState.playing ? 'Pause preview' : 'Play preview'}
+                  aria-label={playerState.playing ? 'Pozastavit ukázku' : 'Přehrát ukázku'}
                 >
                   {playerState.playing ? (
                     <Pause className="h-4 w-4" />
@@ -155,13 +155,13 @@ export default function SongPreviewModal({
             <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 shadow-sm">
                 <span className="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">
-                  Total Notes
+                  Počet not
                 </span>
                 <span className="text-sm font-semibold text-gray-900">{noteCountLabel}</span>
               </div>
               <div className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 shadow-sm">
                 <span className="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">
-                  Instrument
+                  Nástroj
                 </span>
                 <span className="text-sm font-semibold text-gray-900">{instrumentLabel}</span>
               </div>
@@ -178,14 +178,14 @@ export default function SongPreviewModal({
                 }}
               >
                 <Share />
-                Copy Share URL
+                Zkopírovat odkaz
               </Button>
               <Button
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-violet-600 text-sm font-semibold text-white shadow-md transition hover:bg-violet-500 active:bg-violet-700"
                 onPress={() => downloadBase64Midi(id)}
               >
                 <Download />
-                Download MIDI
+                Stáhnout MIDI
               </Button>
             </div>
             <div className="mt-3 flex w-full">
@@ -214,10 +214,10 @@ export default function SongPreviewModal({
                   <Download />
                 )}
                 {isSoundfontLoading
-                  ? 'Loading Soundfont'
+                  ? 'Načítám zvuky'
                   : isMp3Rendering
-                    ? 'Rendering MP3'
-                    : 'Download MP3'}
+                    ? 'Vytvářím MP3'
+                    : 'Stáhnout MP3'}
               </Button>
             </div>
           </div>

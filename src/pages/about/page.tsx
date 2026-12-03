@@ -17,38 +17,38 @@ function SidebarLink({ children }: PropsWithChildren<{ children: string }>) {
 export default function AboutPage() {
   return (
     <div className="relative">
-      <title>About</title>
+      <title>O aplikaci</title>
       <AppBar />
       <div className="md:bg-purple-lightest">
         <div className="mx-auto flex max-w-(--breakpoint-lg)">
           <div className="sticky top-0 hidden max-h-screen p-8 md:block">
             <section className="mx-auto flex flex-col">
-              <h2 className="text-3xl">About</h2>
+              <h2 className="text-3xl">O aplikaci</h2>
               <Sizer height={32} />
               <ul className="flex flex-col gap-5 text-xl whitespace-nowrap">
                 <li>
-                  <SidebarLink>What</SidebarLink>
+                  <SidebarLink>Co to je</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Getting started</SidebarLink>
+                  <SidebarLink>Jak začít</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Music selection</SidebarLink>
+                  <SidebarLink>Výběr hudby</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Browser compatibility</SidebarLink>
+                  <SidebarLink>Podporované prohlížeče</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Roadmap</SidebarLink>
+                  <SidebarLink>Plány</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Feedback</SidebarLink>
+                  <SidebarLink>Zpětná vazba</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Product recommendations</SidebarLink>
+                  <SidebarLink>Doporučené klávesy</SidebarLink>
                 </li>
                 <li>
-                  <SidebarLink>Attributions</SidebarLink>
+                  <SidebarLink>Zdroje</SidebarLink>
                 </li>
               </ul>
             </section>
@@ -75,38 +75,37 @@ export default function AboutPage() {
 function WhatSection() {
   return (
     <Article
-      header="What"
-      first="Sightread is a free and open-source webapp for learning to play Piano."
+      header="Co to je"
+      first="Sightread je bezplatná open-source webová aplikace pro výuku hry na klavír."
     >
       <p>
-        Sightread is great for beginners – you can play songs without needing to learn sheet music.
-        Sightread creates an intuitive <span className="italic">Falling Notes</span> visualization
-        of a song, similar to rhythm games like Guitar Hero.
+        Sightread se hodí pro začátečníky: skladby můžeš hrát, aniž bys uměl číst noty. Skladbu
+        ukazuje jako přehledné <span className="italic">padající noty</span>, podobně jako
+        rytmické hry typu Guitar Hero.
       </p>
       <Sizer height={8} />
       <CaptionedImage
         src="/images/mode_falling_notes_screenshot.png"
-        caption="Falling Notes with note labels"
+        caption="Padající noty s názvy not"
         height={1628}
         width={1636}
         fetchPriority="high"
       />
       <Sizer height={24} />
       <p>
-        For those who want to learn sheet music, Sightread offers{' '}
-        <span className="italic">Sheet Hero (beta)</span> mode. Sheet Hero is a halfway point
-        between the simplicity of falling notes and the full complexity of sheet music. Notes are
-        laid out on a musical staff, but timing is simplified. Sheet Hero represents the duration of
-        notes with a tail instead of beat denominations. Key signatures are also optional in this
-        mode. Sightread will by default display a song in it’s original key, but you may change the
-        key to any that you prefer.
+        Kdo se chce naučit noty, může použít režim{' '}
+        <span className="italic">Sheet Hero (beta)</span>. Je to mezistupeň mezi jednoduchými
+        padajícími notami a plným notovým zápisem. Noty leží na notové osnově, ale rytmus je
+        zjednodušený: délku noty ukazuje ocásek místo hodnot not. Předznamenání je v tomhle režimu
+        volitelné. Sightread ukazuje skladbu v původní tónině, ale můžeš si ji změnit na jakoukoli
+        jinou.
       </p>
       <Sizer height={8} />
       <CaptionedImage
         src="/images/mode_sheet_hero_screenshot.png"
         width={1980}
         height={1148}
-        caption="Sheet Hero (beta) with note labels"
+        caption="Sheet Hero (beta) s názvy not"
       />
     </Article>
   )
@@ -114,23 +113,21 @@ function WhatSection() {
 
 function GettingStarted() {
   return (
-    <Article header="Getting started" first="Plug in a keyboard. Start slow. Gradually speed up.">
+    <Article header="Jak začít" first="Připoj klávesy. Začni pomalu. Postupně zrychluj.">
       <p>
-        When initially learning a song, we recommend learning left and right hands separately. You
-        should also take advantage of the BPM modifier to slow down a song by at least 50%. It is
-        significantly more helpful to hit the right notes with good form and slowly build up speed
-        than to frantically practice at full speed and build bad habits. This is especially true
-        when combining hands.
+        Novou skladbu se vyplatí učit nejdřív zvlášť levou a zvlášť pravou rukou. Zpomal ji aspoň
+        na polovinu tempa. Mnohem víc pomůže hrát správné noty ve správném držení a rychlost
+        přidávat postupně než zběsile cvičit v plném tempu a naučit se špatné návyky. Platí to
+        hlavně ve chvíli, kdy spojuješ obě ruce.
       </p>
       <p>
-        If you connect a MIDI keyboard, you can enable <span className="italic">Wait</span> mode –
-        the song will wait for you to hit the right key before progressing.
+        Když připojíš MIDI klávesy, můžeš zapnout <span className="italic">režim čekání</span>:
+        skladba počká, dokud nezahraješ správnou klávesu.
       </p>
       <p>
-        Sightread works best in conjunction with a Piano teacher. Falling notes will allow you to
-        have more fun with less experience, but it is no replacement for formal education. Learning
-        music theory will help you get a more holistic music experience than learning solely
-        learning how to play songs.
+        Nejlépe Sightread funguje spolu s učitelem klavíru. Padající noty tě budou bavit i bez
+        zkušeností, ale výuku nenahradí. Hudební teorie ti dá k hudbě širší vztah než samotné
+        učení se skladeb.
       </p>
     </Article>
   )
@@ -139,11 +136,11 @@ function GettingStarted() {
 function MusicSelectionSection() {
   return (
     <Article
-      header="Music selection"
-      first="The Sightread catalog has two components: builtin and local file uploads."
+      header="Výběr hudby"
+      first="Skladby v Sightreadu jsou dvojí: vestavěné a tvoje vlastní soubory."
     >
-      <p>Sightread includes music from the public domain.</p>
-      <p>You can upload MIDI files directly to Sightread which saves them in browser storage.</p>
+      <p>Vestavěné skladby jsou volná díla (public domain).</p>
+      <p>Vlastní MIDI soubory můžeš nahrát přímo do aplikace, uloží se v prohlížeči.</p>
     </Article>
   )
 }
@@ -151,14 +148,14 @@ function MusicSelectionSection() {
 function BrowserCompatibilitySection() {
   return (
     <Article
-      header="Browser compatibility"
-      first="Sightread is fully compatible with the latest versions of Chrome and Firefox."
+      header="Podporované prohlížeče"
+      first="Sightread plně funguje v aktuálních verzích Chrome a Firefoxu."
     >
       <p>
-        Plugging in a MIDI keyboard will not work on iOS or Safari. This is because Apple has not
-        implemented the WebMIDI spec and also{' '}
-        <AboutLink to="https://css-tricks.com/ios-browser-choice/">restricts</AboutLink> iOS devices
-        from using any browser engine but their own.
+        Na iOS a v Safari připojení MIDI kláves nefunguje. Apple nepodporuje standard WebMIDI a
+        navíc na zařízeních s iOS{' '}
+        <AboutLink to="https://css-tricks.com/ios-browser-choice/">nedovoluje</AboutLink> jiné
+        jádro prohlížeče než vlastní.
       </p>
     </Article>
   )
@@ -166,17 +163,17 @@ function BrowserCompatibilitySection() {
 
 function RoadmapSection() {
   return (
-    <Article header="Roadmap">
+    <Article header="Plány">
       <p>
-        We have so many exciting ideas. Things we plan to implement in future releases:
+        Plány původních autorů do dalších verzí:
       </p>
       <ul className="list-disc px-12">
-        <li>iOS App</li>
-        <li>MusicXML file upload and full Sheet Music display.</li>
-        <li>Progress tracking and song scoring to see improvement over time.</li>
-        <li>Difficulty scaling for algorithmically scaling the difficulty of a song up and down.</li>
-        <li>Record a performance in free play and share it with a link.</li>
-        <li>Small training tools and games.</li>
+        <li>Aplikace pro iOS.</li>
+        <li>Nahrávání souborů MusicXML a plný notový zápis.</li>
+        <li>Sledování pokroku a hodnocení skladeb, ať vidíš, jak se zlepšuješ.</li>
+        <li>Automatické zjednodušení nebo ztížení skladby.</li>
+        <li>Nahrát hraní ve volném režimu a sdílet ho odkazem.</li>
+        <li>Malá cvičení a hry.</li>
       </ul>
     </Article>
   )
@@ -184,11 +181,11 @@ function RoadmapSection() {
 
 function FeedbackSection() {
   return (
-    <Article header="Feedback">
+    <Article header="Zpětná vazba">
       <p>
-        Found a bug or have a feature request? Please file an issue on{' '}
-        <AboutLink to="https://github.com/sightread/sightread/issues">GitHub</AboutLink> or send an{' '}
-        <AboutLink to="mailto:sightreadllc@gmail.com">email</AboutLink>.
+        Našel jsi chybu nebo máš nápad? Napiš původním autorům na{' '}
+        <AboutLink to="https://github.com/sightread/sightread/issues">GitHub</AboutLink> nebo pošli{' '}
+        <AboutLink to="mailto:sightreadllc@gmail.com">e-mail</AboutLink>.
       </p>
     </Article>
   )
@@ -197,35 +194,35 @@ function FeedbackSection() {
 function ProductRecommendations() {
   return (
     <Article
-      header="Product recommendations"
-      first="Looking for a Sightread-compatible keyboard? We've got you covered."
+      header="Doporučené klávesy"
+      first="Hledáš klávesy, které se Sightreadem fungují? Tady jsou tipy původních autorů."
     >
       <p>
-        Sightread needs a keyboard with MIDI-out, usually via USB or Bluetooth. We recommend opting
-        for USB connection because Sightread is latency-sensitive.
+        Sightread potřebuje klávesy s MIDI výstupem, obvykle přes USB nebo Bluetooth. Lepší je USB,
+        protože Sightread je citlivý na zpoždění.
       </p>
 
       <ol className="ml-8 list-disc">
         <li>
-          <b>Beginner:</b> The{' '}
+          <b>Pro začátečníky:</b>{' '}
           <AboutLink to="https://www.amazon.com/Casio-61-Key-Portable-Keyboard-LK-S250/dp/B07WK7F7BF?ref_=ast_sto_dp&amp;th=1&_encoding=UTF8&tag=sightread-20&linkCode=ur2&linkId=19d0e41a202a32254091e6bafcae1b13&camp=1789&creative=9325">
             Casio Casiotone LK-S250
           </AboutLink>{' '}
-          has 66 light-up keys which can aid learning.
+          má 61 podsvícených kláves, které pomáhají při učení.
         </li>
         <li>
-          <b>Intermediate:</b> The{' '}
+          <b>Pro pokročilé:</b>{' '}
           <AboutLink to="https://www.amazon.com/Roland-keys-Digital-Piano-GO-88P/dp/B07M9WFSTK?th=1&_encoding=UTF8&tag=sightread-20&linkCode=ur2&linkId=1318072a32a3ea63d98c4567c2ed3098&camp=1789&creative=9325">
             Roland GO:Piano
           </AboutLink>{' '}
-          has a full range of 88 keys with both Bluetooth and USB connections. It has excellent
-          sound quality and is the keyboard we use ourselves.
+          má celých 88 kláves a připojení přes Bluetooth i USB. Výborně zní a autoři Sightreadu na
+          něj sami hrají.
         </li>
       </ol>
 
       <p>
-        These are affiliate links, so we earn from purchases. This is our only form of monetization.
-        We are actively exploring sustainable ways to support continued development.
+        Jde o affiliate odkazy původních autorů: z nákupů dostávají provizi, je to jejich jediný
+        příjem z aplikace.
       </p>
     </Article>
   )
@@ -250,23 +247,22 @@ function AttributionsSection() {
   }
 
   return (
-    <Article header="Attributions">
+    <Article header="Zdroje">
       <p>
-        Some of the sheet music and arrangements featured on this site are based on scores shared
-        through <AboutLink to="https://musescore.com">MuseScore</AboutLink> under Creative Commons
-        licenses.
+        Část not a úprav skladeb vychází z partitur sdílených na{' '}
+        <AboutLink to="https://musescore.com">MuseScore</AboutLink> pod licencemi Creative Commons.
       </p>
       <p>
-        We are grateful to the contributors. Below are links back to MuseScore and their respective
-        copyrights. No modifications were made to the original arrangements.
+        Děkujeme autorům. Níže jsou odkazy na MuseScore a příslušné licence. Původní úpravy
+        skladeb nebyly měněny.
       </p>
       <ul className="list-disc pl-6">
         {sortedSongs.map((song) => (
           <li key={song.id} className="mb-2">
             <div className="font-semibold">{song.title}:</div>
             <div className="ml-2 flex flex-wrap gap-2">
-              {song.url && <MutedLink to={song.url}>[source]</MutedLink>}
-              {song.license && <MutedLink to={song.license}>[license]</MutedLink>}
+              {song.url && <MutedLink to={song.url}>[zdroj]</MutedLink>}
+              {song.license && <MutedLink to={song.license}>[licence]</MutedLink>}
             </div>
           </li>
         ))}

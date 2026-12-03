@@ -1,7 +1,7 @@
 [
   {
     "file": "music/songs/arabesques.mid",
-    "title": "Arabesques - Claude Debussy",
+    "title": "Arabesky - Claude Debussy",
     "source": "builtin",
     "id": "arabesques.mid",
     "duration": 212,
@@ -10,7 +10,7 @@
   },
   {
     "file": "music/songs/canon-in-d.mid",
-    "title": "Canon in D - Johann Pachelbel",
+    "title": "Kánon D dur - Johann Pachelbel",
     "source": "builtin",
     "id": "canon-in-d.mid",
     "duration": 127,
@@ -19,7 +19,7 @@
   },
   {
     "file": "music/songs/clair-de-lune.mid",
-    "title": "Clair de Lune - Claude Debussy",
+    "title": "Měsíční svit (Clair de Lune) - Claude Debussy",
     "source": "builtin",
     "id": "clair-de-lune.mid",
     "duration": 245,
@@ -28,7 +28,7 @@
   },
   {
     "file": "music/songs/fur-elise.mid",
-    "title": "Fur Elise - Ludwig van Beethoven",
+    "title": "Pro Elišku (Für Elise) - Ludwig van Beethoven",
     "source": "builtin",
     "id": "fur-elise.mid",
     "duration": 148,
@@ -37,7 +37,7 @@
   },
   {
     "file": "music/songs/greensleeves.mid",
-    "title": "Greensleeves - Unknown",
+    "title": "Greensleeves - lidová",
     "source": "builtin",
     "id": "greensleeves.mid",
     "duration": 73,
@@ -46,7 +46,7 @@
   },
   {
     "file": "music/songs/gymnopedie-no1.mid",
-    "title": "Gymnopédie No.1 - Erik Satie",
+    "title": "Gymnopédie č. 1 - Erik Satie",
     "source": "builtin",
     "id": "gymnopedie-no1.mid",
     "duration": 184,
@@ -55,7 +55,7 @@
   },
   {
     "file": "music/songs/in-the-hall-of-the-mountain-king.mid",
-    "title": "In the Hall of the Mountain King - Edvard Grieg",
+    "title": "V jeskyni krále hor - Edvard Grieg",
     "source": "builtin",
     "id": "in-the-hall-of-the-mountain-king.mid",
     "duration": 97,
@@ -64,7 +64,7 @@
   },
   {
     "file": "music/songs/la-cucaracha.mid",
-    "title": "La Cucaracha - Unknown",
+    "title": "La Cucaracha - lidová",
     "source": "builtin",
     "id": "la-cucaracha.mid",
     "duration": 46,
@@ -73,7 +73,7 @@
   },
   {
     "file": "music/songs/march-in-d-major.mid",
-    "title": "March in D Major - Johann Sebastian Bach",
+    "title": "Pochod D dur - Johann Sebastian Bach",
     "source": "builtin",
     "id": "march-in-d-major.mid",
     "duration": 73,
@@ -82,7 +82,7 @@
   },
   {
     "file": "music/songs/minuet-in-g-major.mid",
-    "title": "Minuet in G Major - Christian Petzold",
+    "title": "Menuet G dur - Christian Petzold",
     "source": "builtin",
     "id": "minuet-in-g-major.mid",
     "duration": 91,
@@ -91,7 +91,7 @@
   },
   {
     "file": "music/songs/moonlight-sonata.mid",
-    "title": "Moonlight Sonata - Ludwig van Beethoven",
+    "title": "Měsíční sonáta - Ludwig van Beethoven",
     "source": "builtin",
     "id": "moonlight-sonata.mid",
     "duration": 293,
@@ -100,7 +100,7 @@
   },
   {
     "file": "music/songs/ode-to-joy.mid",
-    "title": "Ode to Joy - Christian Petzold",
+    "title": "Óda na radost - Ludwig van Beethoven",
     "source": "builtin",
     "id": "ode-to-joy.mid",
     "duration": 31,
@@ -109,7 +109,7 @@
   },
   {
     "file": "music/songs/sonata-no-11.mid",
-    "title": "Piano Sonata No. 11 - Wolfgang Amadeus Mozart",
+    "title": "Klavírní sonáta č. 11 - Wolfgang Amadeus Mozart",
     "source": "builtin",
     "id": "sonata-no-11.mid",
     "duration": 53,
@@ -118,7 +118,7 @@
   },
   {
     "file": "music/songs/rondo-alla-turca.mid",
-    "title": "Rondo Alla Turca - Wolfgang Amadeus Mozart",
+    "title": "Rondo alla turca - Wolfgang Amadeus Mozart",
     "source": "builtin",
     "id": "rondo-alla-turca.mid",
     "duration": 232,
@@ -127,7 +127,7 @@
   },
   {
     "file": "music/songs/swan-lake.mid",
-    "title": "Swan Lake - Pyotr Ilyich Tchaikovsky",
+    "title": "Labutí jezero - Petr Iljič Čajkovskij",
     "source": "builtin",
     "id": "swan-lake.mid",
     "duration": 49,
@@ -145,7 +145,7 @@
   },
   {
     "file": "music/songs/twinkle-twinkle-little-star.mid",
-    "title": "Twinkle Twinkle Little Star",
+    "title": "Blikej, blikej, hvězdičko",
     "source": "builtin",
     "id": "twinkle-twinkle-little-star.mid",
     "duration": 23,

@@ -59,7 +59,7 @@ export default function Table({ rows, search, onSelectRow }: SongsTableProps) {
     >
       <div className="flex min-h-0 flex-1 flex-col">
         <RacTable
-          aria-label="Songs"
+          aria-label="Skladby"
           className="flex h-full w-full flex-col text-sm"
           sortDescriptor={sortDescriptor}
           onSortChange={(descriptor) =>
@@ -78,7 +78,7 @@ export default function Table({ rows, search, onSelectRow }: SongsTableProps) {
             >
               {({ sortDirection }) => (
                 <div className="relative flex items-center">
-                  <span className="truncate pr-[var(--sort-icon-gap)]">Title</span>
+                  <span className="truncate pr-[var(--sort-icon-gap)]">Název</span>
                   <span className="absolute right-0 flex h-4 w-4 items-center justify-center">
                     {sortDirection && (
                       <ChevronDown
@@ -96,7 +96,7 @@ export default function Table({ rows, search, onSelectRow }: SongsTableProps) {
             >
               {({ sortDirection }) => (
                 <div className="relative flex items-center justify-end">
-                  <span className="truncate pr-[var(--sort-icon-gap)] text-right">Length</span>
+                  <span className="truncate pr-[var(--sort-icon-gap)] text-right">Délka</span>
                   <span className="absolute right-0 flex h-4 w-4 items-center justify-center">
                     {sortDirection && (
                       <ChevronDown
@@ -111,7 +111,7 @@ export default function Table({ rows, search, onSelectRow }: SongsTableProps) {
           <TableBody
             className="block flex-1 overflow-y-auto"
             items={sorted}
-            renderEmptyState={() => <div className="p-5 text-2xl">No results</div>}
+            renderEmptyState={() => <div className="p-5 text-2xl">Nic nenalezeno</div>}
           >
             {(item) => (
               <Row
@@ -134,7 +134,7 @@ export default function Table({ rows, search, onSelectRow }: SongsTableProps) {
         </RacTable>
       </div>
       <div className="flex items-center justify-between border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
-        <span>Showing {sorted.length} songs</span>
+        <span>Skladeb: {sorted.length}</span>
       </div>
     </div>
   )
@@ -148,10 +148,10 @@ export function TableSkeleton() {
         <div className="table w-full table-fixed bg-gray-50">
           <div className="table-row">
             <div className="table-cell border-b border-gray-200 px-4 py-2 text-sm font-semibold tracking-wider text-gray-500 uppercase">
-              Title
+              Název
             </div>
             <div className="table-cell border-b border-gray-200 px-4 py-2 text-right text-sm font-semibold tracking-wider text-gray-500 uppercase">
-              Length
+              Délka
             </div>
           </div>
         </div>

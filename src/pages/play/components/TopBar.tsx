@@ -29,7 +29,7 @@ export default function TopBar({
     <div className="relative z-10 h-14 w-screen border-b border-[#20222a] bg-[#15161b] px-4">
       <div className="flex h-full items-center justify-between">
         <div className="flex items-center gap-3">
-          <ButtonWithTooltip tooltip="Back" onClick={onClickBack}>
+          <ButtonWithTooltip tooltip="Zpět" onClick={onClickBack}>
             <ArrowLeft size={24} />
           </ButtonWithTooltip>
           <div className="flex flex-col">
@@ -50,17 +50,17 @@ export default function TopBar({
         </div>
         <div className="flex items-center gap-4 md:gap-8">
           <ButtonWithTooltip
-            tooltip={statsVisible ? 'Hide Stats' : 'Show Stats'}
+            tooltip={statsVisible ? 'Skrýt statistiky' : 'Zobrazit statistiky'}
             isActive={statsVisible}
             onClick={onClickStats}
           >
             <BarChart2 size={20} />
           </ButtonWithTooltip>
-          <ButtonWithTooltip tooltip="Choose a MIDI device" onClick={onClickMidi}>
+          <ButtonWithTooltip tooltip="Vybrat MIDI zařízení" onClick={onClickMidi}>
             <KeyboardMusic size={24} />
           </ButtonWithTooltip>
           <ButtonWithTooltip
-            tooltip="Settings"
+            tooltip="Nastavení"
             isActive={isSettingsOpen}
             onClick={onToggleSettings}
           >

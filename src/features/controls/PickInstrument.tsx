@@ -83,7 +83,7 @@ export function PickInstrument({
         setInputValue(nextLabel)
       }}
       items={items}
-      aria-label="Select instrument"
+      aria-label="Vybrat nástroj"
     >
       {(item) => <ComboBoxItem>{item.name}</ComboBoxItem>}
     </ComboBox>

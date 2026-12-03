@@ -57,18 +57,18 @@ export function MidiModal(props: MidiModalProps) {
           }}
         />
         <div className="flex flex-col gap-6 px-6 pt-5 pb-6">
-          <MidiSection label="Inputs" icon={<KeyboardMusic className="h-4 w-4 text-white/40" />}>
+          <MidiSection label="Vstupy" icon={<KeyboardMusic className="h-4 w-4 text-white/40" />}>
             <DeviceList
               emptyState={{
                 icon: <KeyboardMusic className="h-5 w-5 text-white/45" />,
-                title: 'No MIDI Input Devices Found',
-                body: 'Ensure devices are connected and powered on, then refresh.',
+                title: 'Nenašlo se žádné vstupní MIDI zařízení',
+                body: 'Zkontroluj, že je zařízení připojené a zapnuté, a obnov stránku.',
               }}
               devices={
                 inputs
                   ? Array.from(inputs.values()).map((device: MIDIInput) => ({
                       id: device.id,
-                      name: device.name ?? 'Unknown device',
+                      name: device.name ?? 'Neznámé zařízení',
                       sublabel: device.manufacturer ? device.manufacturer : 'USB Connection',
                       enabled: enabledInputIds.has(device.id),
                       onToggle: async () => {
@@ -83,20 +83,20 @@ export function MidiModal(props: MidiModalProps) {
               }
             />
           </MidiSection>
-          <MidiSection label="Outputs" icon={<Speaker className="h-4 w-4 text-white/40" />}>
+          <MidiSection label="Výstupy" icon={<Speaker className="h-4 w-4 text-white/40" />}>
             <DeviceList
               emptyState={{
                 icon: <Speaker className="h-5 w-5 text-white/45" />,
-                title: 'No MIDI Output Devices Detected',
-                body: 'Verify connections or check device drivers.',
+                title: 'Nenašlo se žádné výstupní MIDI zařízení',
+                body: 'Zkontroluj připojení nebo ovladače zařízení.',
               }}
               devices={
                 outputs
                   ? [
                       {
                         id: 'local',
-                        name: 'This Device',
-                        sublabel: 'Internal Synth',
+                        name: 'Toto zařízení',
+                        sublabel: 'Vestavěný syntezátor',
                         enabled: audioContextEnabled,
                         onToggle: async () => {
                           if (audioContextEnabled) {
@@ -108,8 +108,8 @@ export function MidiModal(props: MidiModalProps) {
                       },
                       ...Array.from(outputs.values()).map((device) => ({
                         id: device.id,
-                        name: device.name ?? 'Unknown device',
-                        sublabel: device.manufacturer ? device.manufacturer : 'Hardware Port',
+                        name: device.name ?? 'Neznámé zařízení',
+                        sublabel: device.manufacturer ? device.manufacturer : 'Hardwarový port',
                         enabled: enabledOutputIds.has(device.id),
                         onToggle: async () => {
                           if (enabledOutputIds.has(device.id)) {
@@ -142,7 +142,7 @@ function MidiModalHeader({
 }) {
   return (
     <div className="flex items-center justify-between border-b border-white/5 px-6 py-5">
-      <h1 className="text-2xl font-semibold text-white">MIDI Settings</h1>
+      <h1 className="text-2xl font-semibold text-white">Nastavení MIDI</h1>
       <button
         className="group flex items-center gap-2 text-sm font-medium text-white/50 transition hover:text-white/80"
         onClick={onRefresh}
@@ -152,7 +152,7 @@ function MidiModalHeader({
           onAnimationEnd={onRefreshEnd}
           className={clsx('h-4 w-4', refreshing && 'animate-spin')}
         />
-        Refresh Devices
+        Obnovit zařízení
       </button>
     </div>
   )
@@ -247,7 +247,7 @@ function ModalFooter({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           className="rounded-lg bg-white/10 px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/20"
         >
-          Close
+          Zavřít
         </button>
       </div>
     </div>

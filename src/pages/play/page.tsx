@@ -46,11 +46,11 @@ function RequiresPermissionPrompt({
       <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg">
         <div className="mb-4 flex items-center gap-3">
           <AlertCircle className="h-6 w-6 text-orange-500" />
-          <h2 className="text-lg font-medium text-gray-900">Permission Required</h2>
+          <h2 className="text-lg font-medium text-gray-900">Je potřeba povolení</h2>
         </div>
         <p className="mb-6 text-sm text-gray-600">
-          We need permission to access your music files. Please grant access to continue playing
-          this song.
+          Aplikace potřebuje přístup k tvým hudebním souborům. Povol ho, ať můžeš skladbu
+          hrát dál.
         </p>
         <div className="flex gap-3">
           <button
@@ -58,14 +58,14 @@ function RequiresPermissionPrompt({
             className="flex items-center gap-2 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
           >
             <ArrowLeft className="h-4 w-4" />
-            Go Back
+            Zpět
           </button>
           <button
             onClick={onGrantPermission}
             className="flex items-center gap-2 rounded-md bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800"
           >
             <RefreshCw className="h-4 w-4" />
-            Grant Permission
+            Povolit přístup
           </button>
         </div>
       </div>
@@ -80,23 +80,23 @@ function SongNotFound({ songTitle, onGoBack }: { songTitle?: string; onGoBack: (
         <div className="mb-4">
           <AlertCircle className="mx-auto h-12 w-12 text-red-500" />
         </div>
-        <h2 className="mb-2 text-lg font-medium text-gray-900">Song Not Found</h2>
+        <h2 className="mb-2 text-lg font-medium text-gray-900">Skladba nenalezena</h2>
         {songTitle && (
           <p className="mb-4 text-sm text-gray-600">
-            Could not load "{songTitle}". The file may have been moved or deleted.
+            „{songTitle}“ se nepodařilo načíst. Soubor byl možná přesunut nebo smazán.
           </p>
         )}
         <p className="mb-6 text-sm text-gray-500">
-          Please check that the file still exists or try selecting a different song. It may also be
-          that Sightread lost access to your local files. If that's the case, please re-scan
-          directories in the "Manage Folders" menu.
+          Zkontroluj, že soubor pořád existuje, nebo vyber jinou skladbu. Taky mohla aplikace
+          ztratit přístup k tvým souborům. V tom případě složky znovu prohledej v menu
+          „Složky“.
         </p>
         <button
           onClick={onGoBack}
           className="mx-auto flex cursor-pointer items-center gap-2 rounded-md bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800"
         >
           <ArrowLeft className="h-4 w-4" />
-          Go Back to Song List
+          Zpět na seznam skladeb
         </button>
       </div>
     </div>
@@ -279,7 +279,7 @@ export default function PlaySongPage() {
       if (!range) return
       const newTime = player.getPreviousMeasureTime(range[1])
       if (newTime === undefined) return
-      showToast(`Loop end at measure: ${player.getMeasureForTime(newTime).number}`)
+      showToast(`Konec smyčky v taktu: ${player.getMeasureForTime(newTime).number}`)
       player.setRange({
         start: range[0],
         end: newTime,
@@ -288,7 +288,7 @@ export default function PlaySongPage() {
       if (!range) return
       const newTime = player.getNextMeasureTime(range[1])
       if (newTime === undefined) return
-      showToast(`Loop end at measure: ${player.getMeasureForTime(newTime).number}`)
+      showToast(`Konec smyčky v taktu: ${player.getMeasureForTime(newTime).number}`)
       player.setRange({
         start: range[0],
         end: newTime,
@@ -297,7 +297,7 @@ export default function PlaySongPage() {
       if (!range) return
       const newTime = player.getPreviousMeasureTime(range[0])
       if (newTime === undefined) return
-      showToast(`Loop start from measure: ${player.getMeasureForTime(newTime).number}`)
+      showToast(`Začátek smyčky od taktu: ${player.getMeasureForTime(newTime).number}`)
       player.setRange({
         start: newTime,
         end: range[1],
@@ -306,7 +306,7 @@ export default function PlaySongPage() {
       if (!range) return
       const newTime = player.getNextMeasureTime(range[0])
       if (newTime === undefined) return
-      showToast(`Loop start from measure: ${player.getMeasureForTime(newTime).number}`)
+      showToast(`Začátek smyčky od taktu: ${player.getMeasureForTime(newTime).number}`)
       player.setRange({
         start: newTime,
         end: range[1],
@@ -393,7 +393,7 @@ export default function PlaySongPage() {
 
   return (
     <>
-      <title>Playing</title>
+      <title>Hraní</title>
       <div
         className={clsx('fixed grid h-screen w-screen grid-rows-[auto_1fr_auto] outline-none')}
         {...midiState.getListenerProps()}

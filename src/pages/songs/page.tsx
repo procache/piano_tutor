@@ -40,7 +40,7 @@ export default function SelectSongPage() {
 
   return (
     <>
-      <title>Select a song</title>
+      <title>Výběr skladby</title>
       <SongPreviewModal
         show={!!selectedSongId}
         songMeta={selectedSongMeta}
@@ -56,15 +56,15 @@ export default function SelectSongPage() {
           <AppBar />
         </div>
         <div className="mx-auto flex min-h-0 w-full max-w-(--breakpoint-lg) flex-1 flex-col p-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Learn a song</h2>
+          <h2 className="text-2xl font-semibold text-gray-900">Naučit se skladbu</h2>
           <Sizer height={4} />
           <h3 className="text-sm text-gray-600">
-            Select a song, choose your settings, and begin learning
+            Vyber skladbu, nastav si ji a začni se učit
           </h3>
           <Sizer height={16} />
           <div className="flex items-center gap-4">
             <div className="flex-1">
-              <SearchBox placeholder={'Search Titles'} onSearch={setSearch} autoFocus={true} />
+              <SearchBox placeholder={'Hledat skladbu'} onSearch={setSearch} autoFocus={true} />
             </div>
             <button
               className={clsx(
@@ -75,7 +75,7 @@ export default function SelectSongPage() {
               onClick={handleAddNew}
             >
               <FolderOpen width={16} height={16} />
-              Folders
+              Složky
               <ChevronDown width={16} height={16} />
             </button>
           </div>

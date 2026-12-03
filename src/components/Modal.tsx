@@ -60,7 +60,7 @@ export default function Modal({
         className={(renderProps) => modalStyles({ ...renderProps, className: modalClassName })}
         isDismissable
       >
-        <Dialog className={twMerge('relative rounded-md bg-white', className)} aria-label="Modal">
+        <Dialog className={twMerge('relative rounded-md bg-white', className)} aria-label="Dialog">
           <Button
             className="absolute top-6 right-5 z-10 cursor-pointer text-gray-400 hover:text-gray-600 active:text-gray-700"
             onPress={onClose}

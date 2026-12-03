@@ -88,22 +88,22 @@ export default function TransportBar({
             <span className="text-[11px] text-gray-500 select-none">/ {duration}</span>
           </div>
           <span className="text-[10px] font-semibold tracking-wider text-violet-400 uppercase select-none">
-            Measure {measure}
+            Takt {measure}
           </span>
         </div>
         <div className="hidden h-6 w-px bg-[#2a2b32] md:block" />
         <div className="hidden items-center gap-2 md:flex">
           <TogglePill
             isActive={isMetronomeOn}
-            label="Metronome"
+            label="Metronom"
             icon={<Metronome />}
             onPress={onToggleMetronome}
           />
           <TogglePill
             isActive={isWaiting}
-            label="Wait mode"
+            label="Režim čekání"
             icon={<Hourglass />}
-            content="Wait"
+            content="Čekat"
             onPress={onToggleWaiting}
           />
           <MenuTrigger>
@@ -123,7 +123,7 @@ export default function TransportBar({
                 />
                 {round(bpmModifier * 100)}%
               </Button>
-              <Tooltip>Playback speed</Tooltip>
+              <Tooltip>Rychlost přehrávání</Tooltip>
             </TooltipTrigger>
             <Popover placement="bottom" className="min-w-[96px] p-0.5 text-sm">
               <Menu
@@ -160,9 +160,9 @@ export default function TransportBar({
         <div className="h-6 w-px bg-[#2a2b32]" />
         <TogglePill
           isActive={isLooping}
-          label="Loop"
+          label="Smyčka"
           icon={<Repeat />}
-          content="Loop"
+          content="Smyčka"
           onPress={onToggleLoop}
         />
       </div>
@@ -207,14 +207,14 @@ function TogglePill({
             <span className="min-w-7 text-center">{content}</span>
           ) : (
             <span className="relative inline-flex min-w-7 justify-center">
-              <span className="invisible">OFF</span>
+              <span className="invisible">VYP</span>
               <span
                 className={clsx(
                   'absolute inset-0 flex items-center justify-center transition-opacity',
                   isActive ? 'opacity-100' : 'opacity-0',
                 )}
               >
-                ON
+                ZAP
               </span>
               <span
                 className={clsx(
@@ -222,7 +222,7 @@ function TogglePill({
                   isActive ? 'opacity-0' : 'opacity-100',
                 )}
               >
-                OFF
+                VYP
               </span>
             </span>
           ))}

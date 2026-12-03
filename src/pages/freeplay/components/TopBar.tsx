@@ -27,12 +27,12 @@ export default function TopBar({
   onClickMidi,
   onClickRecord,
 }: TopBarProps) {
-  const recordTooltip = isRecordingAudio ? 'Stop recording' : 'Start recording audio'
+  const recordTooltip = isRecordingAudio ? 'Zastavit nahrávání' : 'Začít nahrávat'
 
   return (
     <div className="relative z-10 h-14 w-screen border-b border-[#20222a] bg-[#15161b] px-4">
       <div className="flex h-full items-center gap-4 text-white">
-        <ButtonWithTooltip tooltip="Back">
+        <ButtonWithTooltip tooltip="Zpět">
           <Link to="/">
             <ArrowLeft size={24} />
           </Link>
@@ -44,7 +44,7 @@ export default function TopBar({
           onClick={onClickRecord}
         />
         <PillActionButton
-          tooltip="Choose a MIDI device"
+          tooltip="Vybrat MIDI zařízení"
           onClick={onClickMidi}
           icon={<KeyboardMusic />}
         >
@@ -53,7 +53,7 @@ export default function TopBar({
         <PickInstrument
           className="w-auto min-w-[160px]"
           isLoading={isLoading}
-          errorMessage={isError ? 'Error loading instruments' : undefined}
+          errorMessage={isError ? 'Nástroje se nepodařilo načíst' : undefined}
           value={value}
           onChange={onChange}
         />
@@ -89,7 +89,7 @@ function RecordPillButton({ isRecording, tooltip, onClick, className }: RecordPi
         ) : (
           <StartRecord size={14} className="text-red-500" />
         )}
-        <span>Record</span>
+        <span>Nahrát</span>
       </button>
       <Tooltip>{tooltip}</Tooltip>
     </TooltipTrigger>

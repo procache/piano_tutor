@@ -8,11 +8,11 @@ import { Popover } from './Popover'
 
 type NavItem = { route: string; label: string }
 const navItems: NavItem[] = [
-  { route: '/songs', label: 'Learn a song' },
-  { route: '/freeplay', label: 'Free play' },
+  { route: '/songs', label: 'Naučit se skladbu' },
+  { route: '/freeplay', label: 'Volné hraní' },
   // TODO: launch phrases.
   // { route: '/training/phrases', label: 'Training' },
-  { route: '/about', label: 'About' },
+  { route: '/about', label: 'O aplikaci' },
 ]
 
 export default function AppBar() {
@@ -73,7 +73,7 @@ function SmallWindowNav() {
   const currentRoute = useLocation().pathname
   return (
     <MenuTrigger>
-      <Button aria-label="Open menu" className="inline-flex">
+      <Button aria-label="Otevřít menu" className="inline-flex">
         <Menu height={24} width={24} className="block text-white" />
       </Button>
       <Popover className="w-[min(90vw,360px)] rounded-2xl border border-white/10 bg-violet-900/95 p-2 shadow-xl backdrop-blur">

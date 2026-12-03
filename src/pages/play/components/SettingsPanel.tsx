@@ -243,7 +243,7 @@ export default function SettingsPanel(props: SidebarProps) {
   return (
     <div className="flex h-full w-full flex-col text-white">
       <div className="flex items-center justify-between border-b border-[#2b2a33] px-4 py-3">
-        <h2 className="text-base font-semibold tracking-tight">Settings</h2>
+        <h2 className="text-base font-semibold tracking-tight">Nastavení</h2>
         <button
           type="button"
           className="flex size-8 items-center justify-center rounded-full text-gray-400 transition hover:bg-white/10 hover:text-white"
@@ -253,15 +253,15 @@ export default function SettingsPanel(props: SidebarProps) {
         </button>
       </div>
       <div className="flex-1 overflow-y-auto pt-0">
-        <Section title="Playback" icon={<AudioWaveform className="h-4 w-4 text-violet-300" />}>
+        <Section title="Přehrávání" icon={<AudioWaveform className="h-4 w-4 text-violet-300" />}>
           <SettingRow
             icon={<Gauge className="h-4 w-4" />}
-            title="Speed"
+            title="Rychlost"
             subtitle={`BPM ${Math.round(bpm)}`}
           >
             <div className="flex items-center gap-2">
               <Select
-                aria-label="Speed preset"
+                aria-label="Předvolba rychlosti"
                 className="w-16"
                 size="sm"
                 selectedKey={presetValue.toString()}
@@ -277,16 +277,16 @@ export default function SettingsPanel(props: SidebarProps) {
 
           <SettingRow
             icon={<Repeat className="h-4 w-4" />}
-            title="Loop Section"
-            subtitle="Repeat selected bars"
+            title="Smyčka"
+            subtitle="Opakovat vybrané takty"
           >
             <SidebarSwitch isSelected={isLooping} onChange={onLoopToggled} />
           </SettingRow>
 
           <SettingRow
             icon={<Hourglass className="h-4 w-4" />}
-            title="Wait Mode"
-            subtitle="Pause until correct note"
+            title="Režim čekání"
+            subtitle="Počkat na správnou notu"
           >
             <SidebarSwitch isSelected={waiting} onChange={handleWaiting} />
           </SettingRow>
@@ -294,15 +294,15 @@ export default function SettingsPanel(props: SidebarProps) {
           <div className="space-y-4">
             <SettingRow
               icon={<MetronomeIcon className="h-4 w-4" />}
-              title="Metronome"
-              subtitle="Keep time while playing"
+              title="Metronom"
+              subtitle="Drží tempo při hraní"
             >
               <SidebarSwitch isSelected={metronomeEnabled} onChange={toggleMetronome} />
             </SettingRow>
             {metronomeEnabled && (
               <div className="ml-2 space-y-4 border-l border-[#2b2a33] pl-9">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-white">Volume</label>
+                  <label className="text-xs font-medium text-white">Hlasitost</label>
                   <SegmentedToggle
                     className="w-[140px]"
                     value={
@@ -316,16 +316,16 @@ export default function SettingsPanel(props: SidebarProps) {
                       })
                     }}
                     options={[
-                      { id: 'low', label: 'low' },
-                      { id: 'med', label: 'med' },
-                      { id: 'high', label: 'high' },
+                      { id: 'low', label: 'tiše' },
+                      { id: 'med', label: 'středně' },
+                      { id: 'high', label: 'nahlas' },
                     ]}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-white">Speed</label>
+                  <label className="text-xs font-medium text-white">Rychlost</label>
                   <Select
-                    aria-label="Metronome speed"
+                    aria-label="Rychlost metronomu"
                     className="w-auto"
                     size="sm"
                     selectedKey={
@@ -347,7 +347,7 @@ export default function SettingsPanel(props: SidebarProps) {
                     {(item) => <SelectItem>{item.name}</SelectItem>}
                   </Select>
                 </div>
-                <SettingRow title="Emphasize first beat" titleClassName="text-[11px] font-medium">
+                <SettingRow title="Zdůraznit první dobu" titleClassName="text-[11px] font-medium">
                   <SidebarSwitch
                     size="sm"
                     isSelected={emphasizeFirst}
@@ -365,25 +365,25 @@ export default function SettingsPanel(props: SidebarProps) {
 
           <SettingRow
             icon={<Hand className="h-4 w-4" />}
-            title="Hands"
-            subtitle="Select active hands"
+            title="Ruce"
+            subtitle="Kterou rukou hraješ"
           >
             <SegmentedToggle
               className="w-[160px]"
               value={handsMode}
               onChange={(value) => setHands(value as typeof handsMode)}
               options={[
-                { id: 'both', label: 'both' },
-                { id: 'left', label: 'left' },
-                { id: 'right', label: 'right' },
+                { id: 'both', label: 'obě' },
+                { id: 'left', label: 'levá' },
+                { id: 'right', label: 'pravá' },
               ]}
             />
           </SettingRow>
 
           <SettingRow
             icon={<Timer className="h-4 w-4" />}
-            title="Countdown"
-            subtitle="Begin with a countdown"
+            title="Odpočet"
+            subtitle="Začít odpočtem"
           >
             <SidebarSwitch
               isSelected={countdownEnabled}
@@ -398,11 +398,11 @@ export default function SettingsPanel(props: SidebarProps) {
 
           <SettingRow
             icon={<Key className="h-4 w-4" />}
-            title="Transpose"
-            subtitle="Shift semitones"
+            title="Transpozice"
+            subtitle="Posun o půltóny"
           >
             <Select
-              aria-label="Transpose"
+              aria-label="Transpozice"
               className="w-16"
               size="sm"
               selectedKey={(transpose ?? 0).toString()}
@@ -416,16 +416,16 @@ export default function SettingsPanel(props: SidebarProps) {
           </SettingRow>
         </Section>
 
-        <Section title="Display" icon={<SlidersHorizontal className="h-4 w-4 text-violet-300" />}>
-          <SettingRow icon={<Monitor className="h-4 w-4" />} title="Visualizer">
+        <Section title="Zobrazení" icon={<SlidersHorizontal className="h-4 w-4 text-violet-300" />}>
+          <SettingRow icon={<Monitor className="h-4 w-4" />} title="Zobrazení not">
             <Select
-              aria-label="Visualizer"
+              aria-label="Zobrazení not"
               className="w-32"
               size="md"
               selectedKey={visualization}
               onSelectionChange={(key) => handleVisualization(key as VisualizationMode)}
               items={[
-                { id: 'falling-notes', name: 'Falling notes' },
+                { id: 'falling-notes', name: 'Padající noty' },
                 { id: 'sheet', name: 'Sheet hero (beta)' },
               ]}
             >
@@ -434,18 +434,18 @@ export default function SettingsPanel(props: SidebarProps) {
           </SettingRow>
           {visualization === 'sheet' && (
             <div className="ml-2 flex flex-col gap-3 border-l border-[#2b2a33] pl-9">
-              <SettingRow title="Colored notes" subtitle="Identify notes easier">
+              <SettingRow title="Barevné noty" subtitle="Noty se snáz poznají">
                 <SidebarSwitch isSelected={coloredNotes} onChange={handleColoredNotes} />
               </SettingRow>
-              <SettingRow title="Key signature" subtitle="Affects sharps/flats display">
+              <SettingRow title="Předznamenání" subtitle="Křížky, nebo béčka">
                 <Select
-                  aria-label="Key signature"
+                  aria-label="Předznamenání"
                   className="w-16"
                   size="sm"
                   selectedKey={keySignature ?? props.song?.keySignature ?? 'unknown'}
                   onSelectionChange={(key) => handleKeySignatureSelection(key as string)}
                   items={[
-                    { id: 'unknown', name: 'Unknown' },
+                    { id: 'unknown', name: 'Neznámé' },
                     ...getKeySignatures().map((keySig) => ({ id: keySig, name: keySig })),
                   ]}
                 >
@@ -454,17 +454,17 @@ export default function SettingsPanel(props: SidebarProps) {
               </SettingRow>
             </div>
           )}
-          <SettingRow icon={<Type className="h-4 w-4" />} title="Note labels">
+          <SettingRow icon={<Type className="h-4 w-4" />} title="Názvy not">
             <Select
-              aria-label="Note labels"
+              aria-label="Názvy not"
               className="w-32"
               size="md"
               selectedKey={noteLabels}
               onSelectionChange={(key) => handleNoteLabels(key as NOTE_LABELS)}
               items={[
-                { id: 'none', name: 'None' },
-                { id: 'alphabetical', name: 'Alphabetical' },
-                { id: 'fixed-do', name: 'Fixed Do' },
+                { id: 'none', name: 'Žádné' },
+                { id: 'alphabetical', name: 'Písmena (C, D, E)' },
+                { id: 'fixed-do', name: 'Solmizace (Do, Re, Mi)' },
               ]}
             >
               {(item) => <SelectItem>{item.name}</SelectItem>}
@@ -473,7 +473,7 @@ export default function SettingsPanel(props: SidebarProps) {
         </Section>
 
         <Section
-          title="Tracks"
+          title="Stopy"
           icon={<ListMusic className="h-4 w-4 text-violet-300" />}
           badge={
             <span className="rounded-full border border-[#322e3b] bg-[#262030] px-2 py-0.5 text-[10px] text-gray-500">
@@ -504,7 +504,7 @@ export default function SettingsPanel(props: SidebarProps) {
                         <button
                           type="button"
                           className="ml-1 flex items-center justify-center text-gray-500 hover:text-[#14acae]"
-                          title="Sample Sound"
+                          title="Přehrát zvuk"
                           onClick={() => handlePlayTrackChange(entry.id)}
                         >
                           {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -517,8 +517,8 @@ export default function SettingsPanel(props: SidebarProps) {
                         <button
                           type="button"
                           className="flex items-center justify-center rounded-md p-1 text-gray-400 transition hover:text-white"
-                          aria-label={`Toggle sound for track ${index + 1}`}
-                          title="Toggle Sound"
+                          aria-label={`Zapnout či vypnout zvuk stopy ${index + 1}`}
+                          title="Zapnout či vypnout zvuk"
                           onClick={() =>
                             handleToggleTrackSound(entry.id, entry.track.sound === false)
                           }
@@ -581,7 +581,7 @@ export default function SettingsPanel(props: SidebarProps) {
           className="flex w-full items-center justify-center gap-2 rounded-md bg-[#2d2638] px-3 py-2 text-xs font-semibold text-gray-200 transition hover:bg-[#3a3347]"
           onClick={resetToDefaults}
         >
-          Reset to Defaults
+          Obnovit výchozí
         </button>
       </div>
     </div>

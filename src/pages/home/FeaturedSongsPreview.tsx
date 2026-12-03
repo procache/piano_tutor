@@ -67,7 +67,7 @@ export function FeaturedSongsPreview({
           >
             {playerState.playing ? <Pause size={18} /> : <Play size={18} />}
           </button>
-          <span className="text-sm text-gray-400">Preview</span>
+          <span className="text-sm text-gray-400">Ukázka</span>
         </div>
         <div className="relative text-white">
           <select
@@ -76,9 +76,9 @@ export function FeaturedSongsPreview({
               setCurrentSong(e.target.value as any)
             }}
           >
-            <option value="ode">Ode to Joy</option>
-            <option value="canon">Canon in D</option>
-            <option value="gymnopedie">Gymnopédie No.1</option>
+            <option value="ode">Óda na radost</option>
+            <option value="canon">Kánon D dur</option>
+            <option value="gymnopedie">Gymnopédie č. 1</option>
           </select>
           <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-300">
             <ChevronDown className="h-4 w-4" />
