@@ -19,7 +19,10 @@ export default function parseMusicXml(txt: string): Song {
   let openTies = new Map() // A tie in music is when a note should be held down even after crossing a measure.
   let repeatStart: number = 1
   let curr = walker.currentNode as HTMLElement
-  let tracks: Tracks = { 1: { instrument: 'piano' }, 2: { instrument: 'piano' } }
+  let tracks: Tracks = {
+    1: { instrument: 'piano', name: 'right' },
+    2: { instrument: 'piano', name: 'left' },
+  }
   let notes: Array<SongNote> = []
   let measures: Array<SongMeasure> = []
   const bpms: Array<Bpm> = []
@@ -71,7 +74,10 @@ export default function parseMusicXml(txt: string): Song {
         // console.error('Error: found a note with no duration.')
         duration = 0
       }
-      let track = currTrack
+      // Klavírní part se dvěma osnovami (MuseScore) má oba klíče v jednom <attributes>,
+      // ruku tak určuje <staff>, ne poslední viděný klíč.
+      const staff = Number(curr.querySelector('staff')?.textContent?.trim())
+      let track = staff >= 2 ? 2 : staff === 1 ? 1 : currTrack
       let accidental: any = curr.querySelector('accidental')?.textContent?.trim()
       if (!accidental || accidental === 'natural') {
         accidental = 0
@@ -98,6 +104,12 @@ export default function parseMusicXml(txt: string): Song {
         midiNote,
         track,
         measure: currMeasure,
+      }
+      // Při výměně prstů je víc <fingering>, platí první. Jiné značky (p, i, m…) nejsou klavírní prsty.
+      const fingering = curr.querySelector('fingering')?.textContent?.trim() ?? ''
+      const finger = /^[1-5]/.exec(fingering)
+      if (finger) {
+        note.finger = Number(finger[0])
       }
       if (tie) {
         let type = tie.getAttribute('type')
@@ -199,6 +211,36 @@ export default function parseMusicXml(txt: string): Song {
     measure.duration = next ? next.time - measure.time : totalDuration - measure.time
   }
 
+  notes.sort((a, b) => a.time - b.time)
+
+  // Metronom počítá v taktech (ticks), MusicXML je má jako `divisions` na čtvrťovou notu.
+  const ppq = divisions > 0 ? divisions : 480
+  const tempoMap = [...bpms].sort((a, b) => a.time - b.time)
+  if (tempoMap.length === 0 || tempoMap[0].time > 0) {
+    tempoMap.unshift({ time: 0, bpm: 120 })
+  }
+  const segments: Array<{ time: number; tick: number; ticksPerSecond: number }> = []
+  for (const { time, bpm } of tempoMap) {
+    const prev = segments[segments.length - 1]
+    const tick = prev ? prev.tick + (time - prev.time) * prev.ticksPerSecond : 0
+    segments.push({ time, tick, ticksPerSecond: (bpm / 60) * ppq })
+  }
+  // Přehrávač volá převod každou milisekundu. Skladba má obvykle jediné tempo, tak se nehledá.
+  function secondsToTicks(seconds: number): number {
+    const seg =
+      segments.length === 1
+        ? segments[0]
+        : (segments.findLast((s) => s.time <= seconds) ?? segments[0])
+    return seg.tick + (seconds - seg.time) * seg.ticksPerSecond
+  }
+  function ticksToSeconds(ticks: number): number {
+    const seg =
+      segments.length === 1
+        ? segments[0]
+        : (segments.findLast((s) => s.tick <= ticks) ?? segments[0])
+    return seg.time + (ticks - seg.tick) / seg.ticksPerSecond
+  }
+
   if (!keySignature) {
     const hasBlackNotes = notes.some((note) => isBlack(note.midiNote))
     if (!hasBlackNotes) {
@@ -220,5 +262,8 @@ export default function parseMusicXml(txt: string): Song {
         ? timeSignatures
         : [{ time: 0, numerator: timeSignature.numerator, denominator: timeSignature.denominator }],
     keySignature,
+    ppq,
+    secondsToTicks,
+    ticksToSeconds,
   }
 }

@@ -45,6 +45,8 @@ export interface SongNote {
   duration: number
   velocity?: number
   measure: number
+  /** Prst, kterým se nota hraje (1 = palec … 5 = malíček), když ho zápis skladby uvádí. */
+  finger?: number
 }
 
 export interface Bpm {

@@ -254,13 +254,29 @@ export function renderFallingNote(note: SongNote, state: State): void {
   const color = getNoteColor(state, note)
   const actualLength = note.duration * pps
   // TODO: the renderingt height is wonky since it relies on browser canvas-only things.
-  const minLengthToDisplayLetter = getFontSize(ctx, '', (width * 2) / 3).height + 15
+  const fingerDiameter = note.finger ? getFingerDiameter(width) : 0
+  const showFinger = fingerDiameter >= MIN_FINGER_DIAMETER
+  const minLengthToDisplayLetter =
+    getFontSize(ctx, '', (width * 2) / 3).height + 15 + (showFinger ? fingerDiameter + 2 : 0)
   const length = Math.floor(Math.max(actualLength, minLengthToDisplayLetter))
 
   ctx.save()
   ctx.fillStyle = color
   ctx.strokeStyle = 'rgb(40,40,40)'
   roundRect(ctx, posX, posY, width, length)
+
+  // Spodní okraj noty dopadá na klávesu první, popisky se skládají odspodu nahoru.
+  let textBottom = posY + length - 4
+  if (note.finger && showFinger) {
+    renderFinger(
+      ctx,
+      note.finger,
+      posX + width / 2,
+      textBottom - fingerDiameter / 2,
+      fingerDiameter,
+    )
+    textBottom -= fingerDiameter + 2
+  }
 
   if (noteLabels !== 'none') {
     ctx.fillStyle = 'white'
@@ -277,10 +293,36 @@ export function renderFallingNote(note: SongNote, state: State): void {
       maxWidth,
     )
     ctx.font = `${fontPx}px ${TEXT_FONT}`
-    ctx.fillText(noteText, posX + width / 2 - textWidth / 2, posY + length - 4)
+    ctx.fillText(noteText, posX + width / 2 - textWidth / 2, textBottom)
   }
 
   ctx.restore()
+}
+
+// Kolečko s číslem prstu nesmí přesáhnout do vedlejší noty a na širokém displeji nepřeroste.
+// Pod MIN_FINGER_DIAMETER by číslo nešlo přečíst, tak se nekreslí.
+const MIN_FINGER_DIAMETER = 6
+function getFingerDiameter(noteWidth: number): number {
+  return Math.min(noteWidth, 26)
+}
+
+function renderFinger(
+  ctx: CanvasRenderingContext2D,
+  finger: number,
+  centerX: number,
+  centerY: number,
+  diameter: number,
+): void {
+  ctx.beginPath()
+  ctx.arc(centerX, centerY, diameter / 2, 0, Math.PI * 2)
+  ctx.fillStyle = 'white'
+  ctx.fill()
+  ctx.fillStyle = '#0f1014'
+  ctx.font = `bold ${Math.round(diameter * 0.75)}px sans-serif`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(String(finger), centerX, centerY + 1)
+  ctx.textAlign = 'start'
 }
 
 function getTransposedMidi(state: GivenState, note: SongNote) {

@@ -1,7 +1,7 @@
 import type { Song, SongConfig, SongMetadata } from '@/types'
 import * as idb from 'idb-keyval'
 import * as jotai from 'jotai'
-import { parseMidi } from '../parsers'
+import { isSongFile, parseSongFile } from '../parsers'
 import * as storageKeys from './constants'
 import Storage from './storage'
 
@@ -130,13 +130,8 @@ export async function scanFolders() {
   }
 }
 
-function isMidiFile(file: File): boolean {
-  return (
-    file.type === 'audio/midi' ||
-    file.type === 'audio/mid' ||
-    file.name.endsWith('.mid') ||
-    file.name.endsWith('.midi')
-  )
+function isLoadableSongFile(file: File): boolean {
+  return file.type === 'audio/midi' || file.type === 'audio/mid' || isSongFile(file.name)
 }
 
 export async function getSongHandle(id: string): Promise<FileSystemFileHandle | undefined> {
@@ -165,13 +160,18 @@ async function scanFolder(dir: LocalDir): Promise<SongMetadata[]> {
         const file = await fileHandle.getFile()
 
         try {
-          if (isMidiFile(file)) {
+          if (isLoadableSongFile(file)) {
             const title = name
             const id = title // for now
 
             let buffer = await file.arrayBuffer()
             let bytes = new Uint8Array(buffer)
-            let duration = parseMidi(bytes).duration
+            const song = parseSongFile(name, bytes)
+            if (song.notes.length === 0) {
+              // Třeba jiný .xml soubor ve složce, který není notový zápis.
+              continue
+            }
+            let duration = song.duration
             const songMetadata: SongMetadata = {
               id: dir.id + '/' + name,
               title,
@@ -185,7 +185,7 @@ async function scanFolder(dir: LocalDir): Promise<SongMetadata[]> {
             songs.push(songMetadata)
           }
         } catch (error) {
-          console.error(`Error parsing MIDI file ${name}:`, error)
+          console.error(`Error parsing song file ${name}:`, error)
         }
       }
     }
