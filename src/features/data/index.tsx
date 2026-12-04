@@ -1,4 +1,4 @@
-import { parseMidi, parseSongFile } from '@/features/parsers'
+import { applyFingering, parseMidi, parseSongFile, type FingeringFile } from '@/features/parsers'
 import { Song, SongSource } from '@/types'
 import { base64ToBytes, peek } from '@/utils'
 import type { SWRResponse } from 'swr'
@@ -7,6 +7,17 @@ import * as persistence from '../persist/persistence'
 
 async function handleSong(id: string, response: Response): Promise<Song> {
   return response.arrayBuffer().then((buf) => parseSongFile(id, new Uint8Array(buf)))
+}
+
+// Předpočítaný prstoklad (scripts/generate-fingering.ts). Chybí-li nebo nesedí, skladba jde bez prstů.
+async function fetchBuiltinFingering(url: string): Promise<FingeringFile | null> {
+  try {
+    const response = await fetch(`${url}.fingers.json`)
+    return response.ok ? await response.json() : null
+  } catch {
+    // Bez souboru (nebo s HTML ze SPA přesměrování místo JSON) zůstane skladba bez prstů.
+    return null
+  }
 }
 
 function getBuiltinSongUrl(id: string) {
@@ -21,7 +32,15 @@ function getBase64Song(data: string): Song {
 async function fetchSong(id: string, source: SongSource): Promise<Song> {
   if (source === 'builtin') {
     const url = getBuiltinSongUrl(id)
-    return fetch(url).then((response) => handleSong(id, response))
+    // Skladba i prsty se stahují souběžně.
+    const [song, fingering] = await Promise.all([
+      fetch(url).then((response) => handleSong(id, response)),
+      fetchBuiltinFingering(url),
+    ])
+    if (fingering) {
+      applyFingering(song, fingering)
+    }
+    return song
   } else if (source === 'base64') {
     return getBase64Song(id)
   } else if (source === 'local') {
